@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgb(236, 236, 236);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: black;
+            font-size: 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-sizing: border-box;
+            background-image: linear-gradient(to right, rgb(236, 236, 236), rgb(255, 230, 184));
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            animation: reverse;
+            animation-duration: 5s;
+            animation-iteration-count: infinite;
+            
+
+        }
+        @keyframes reverse {
+            0% {
+                background-image: linear-gradient(to right, rgb(236, 236, 236), rgb(255, 230, 184));
+            }
+            100% {
+                background-image: linear-gradient(to right, rgb(255, 230, 184), rgb(236, 236, 236));
+            }
+        }
+
+        .container {
+            width: 500px;
+            height: 400px;
+            border: 1px solid lightgray;
+            border-radius: 5px;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0, 0,
+0, 0.1);
+            transition: all 0.3s ease;
+
+        }
+
+        form {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            width: 100%;
+            height: 100%;
+            gap: 20px;
+
+        }
+
+        form input {
+            width: 90%;
+            padding: 15px;
+            border: 1px solid lightgray;
+            border-radius: 5px;
+            font-size: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            outline: none;
+            transition: all 0.3s ease;
+
+        }
+        form label{
+            font-size: 30px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-weight: bold;
+            color: black;
+
+        }
+
+        form .btn-grp{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            width: 100%;
+            height: 50px;
+            margin-top: 20px;
+
+        }
+        form .btn-grp button{
+            padding: 10px 20px;
+            background-color: white;
+            border: 1px solid lightgrey;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: all 0.3s ease;
+
+
+        }
+         form .btn-grp button:hover{
+            background-color: black;
+            color: white;
+
+
+         }
+        #output{
+            width: 90%;
+            height: 190px;
+            background-color: rgb(249, 249, 249);
+            border: 1px solid lightgrey;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 50px;
+            font-weight: bold;
+            color: black;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            text-shadow: 0 0 10px rgb(0,255,255), 0 0 20px rgb(0,255,255), 0 0 30px rgb(0,255,255);
+            animation: glow 1.5s infinite alternate;
+            inline-size: fit-content;
+
+        }
+        .sub-heading{
+            font-size: 16px;
+            font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+            letter-spacing: 5px;
+            color: grey;
+        }
+
+        hr{
+            width: 100%;
+             border: 1px solid rgb(236, 236, 236);
+             color: rgb(215, 255, 254);
+             color: rgb(255, 230, 184);
+                background-color: rgb(236, 236, 236);
+                margin-top: 20px;
+                margin-bottom: 20px;
+
+
+        }
+        h1{
+            font-size: 40px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: black;
+           text-align: center;
+           top: 0;
+              position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            text-shadow: 0 0 10px rgb(0, 0, 0), 0 0 20px rgb(250, 250, 250), 0 0 30px rgb(101, 101, 101);
+            animation: glow 1.5s infinite alternate;
+
+            @keyframes glow {
+                0% {
+                    text-shadow: 0 0 10px rgb(0,255,255), 0 0 20px rgb(0,255,255), 0 0 30px rgb(0,255,255);
+                    color: rgb(0,255,255);
+                }
+                100% {
+                    text-shadow: 0 0 20px rgb(255,0,255), 0 0 40px rgb(255,0,255), 0 0 60px rgb(255,0,255);
+                    color: rgb(255,0,255);
+                }
+            }
+        }
+       
+        
+    
+    </style>
+</head>
+<body>
+      <h1><b>KNOW YOUR GRADE</b></h1>
+    <div class="container">
+        <form id="form">
+            <label for="number">Enter Your Grade</label>
+            <br>
+            <input type="number" id="number" min="0" max="100" required="">
+            <br>
+            <div class="btn-grp">
+                    <button type="submit">Submit</button>
+                    <button type="reset">Reset</button>
+            </div>
+            <br>
+        </form>
+        <br>
+        <hr>
+        <br>
+        <h1 class="sub-heading">Grade</h1>
+        <br>
+        <div id="output">
+        
+        </div>
+    </div>
+
+    <script>
+        let form = document.getElementById('form');
+        let output = document.getElementById('output');
+
+        form.addEventListener('submit', function (event) {
+            event.preventDefault();
+            // 40 50 60 75 95 100
+
+            let marks = parseInt(document.getElementById('number').value);
+
+            if (marks >= 0 && marks <= 100) {
+                if (marks >= 0 && marks <= 40) {
+                    output.innerText = "E";
+                    output.style.backgroundColor = ' rgb(255, 215, 215)';
+                }
+                else if (marks >= 41 && marks <= 50) {
+                    output.innerText = "D";
+                    output.style.backgroundColor = 'rgb(255, 230, 184)';
+                }
+                else if (marks >= 51 && marks <= 60) {
+                    output.innerText = "C";
+                    output.style.backgroundColor = 'rgb(255, 255, 181)';
+                }
+                else if (marks >= 61 && marks <= 75) {
+                    output.innerText = "B";
+                    output.style.backgroundColor = 'rgb(178, 231, 255)';
+                }
+                else if (marks >= 76 && marks <= 95) {
+                    output.innerText = "A";
+                    output.style.backgroundColor = 'rgb(178, 178, 255)';
+                }
+                else if (marks >= 96 && marks <= 100) {
+                    output.innerText = "A++";
+                    output.style.backgroundColor = 'rgb(213, 255, 213)';
+                }
+            }
+            else {
+                output.innerText = "Invalid Input";
+            }
+
+
+        })
+    </script>
+
+
+</body>
+    
+</body>
+</html>
